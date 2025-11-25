@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Recharge Amount Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f2f6;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .box {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px #b2bec3;
+        }
+
+        h2 {
+            color: #0984e3;
+        }
+
+        input {
+            width: 80%;
+            padding: 10px;
+            border: 2px solid #74b9ff;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: #00b894;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #019874;
+        }
+
+        #msg {
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .valid {
+            color: green;
+        }
+
+        .invalid {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Mobile Recharge Portal</h2>
+    <p>Enter Recharge Amount (10 - 1000)</p>
+    <input type="number" id="amount" placeholder="Enter amount">
+    <br>
+    <button onclick="checkAmount()">Check</button>
+
+    <p id="msg"></p>
+</div>
+
+<script>
+function checkAmount() {
+    let amt = document.getElementById("amount").value;
+    let msg = document.getElementById("msg");
+
+    if (amt < 10) {
+        msg.innerHTML = "❌ Invalid: Amount is below 10";
+        msg.className = "invalid";
+    } 
+    else if (amt > 1000) {
+        msg.innerHTML = "❌ Invalid: Amount is above 1000";
+        msg.className = "invalid";
+    } 
+    else {
+        msg.innerHTML = "✔️ Valid Amount!";
+        msg.className = "valid";
+    }
+}
+</script>
+
+</body>
+</html>
